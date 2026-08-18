@@ -29,10 +29,10 @@ afterEach(async () => {
     await Promise.all(servers.splice(0).map((server) => server.close()));
 });
 
-async function runCli(args: string[]) {
+async function runCli(args: string[], entry = cliEntry) {
     return new Promise<{ code: number | null; stdout: string; stderr: string }>(
         (resolve, reject) => {
-            const child = spawn(process.execPath, [cliEntry, ...args], {
+            const child = spawn(process.execPath, [entry, ...args], {
                 cwd: packageRoot,
                 env: { ...process.env },
             });
@@ -51,6 +51,19 @@ async function runCli(args: string[]) {
 }
 
 describe("shipped CLI entry", () => {
+    it("prints usage when invoked through a symlink", async () => {
+        await fsp.access(cliEntry);
+        const dir = await fsp.mkdtemp(path.join(os.tmpdir(), "kiodl-bin-"));
+        tempDirs.push(dir);
+        const link = path.join(dir, "kiodl");
+        await fsp.symlink(cliEntry, link);
+
+        const result = await runCli(["--help"], link);
+
+        expect(result.code, result.stderr).toBe(0);
+        expect(result.stderr).toContain("Usage: kiodl");
+    });
+
     it("writes the same fixture bytes on two consecutive runs", async () => {
         await fsp.access(cliEntry);
         const server = await startFixtureServer();

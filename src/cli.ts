@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-import { pathToFileURL } from "node:url";
+import { realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 import type { DownloadProgress } from "./types.ts";
 
@@ -225,7 +226,11 @@ function isMainModule() {
     if (!entry) {
         return false;
     }
-    return import.meta.url === pathToFileURL(entry).href;
+    try {
+        return realpathSync(fileURLToPath(import.meta.url)) === realpathSync(entry);
+    } catch {
+        return false;
+    }
 }
 
 if (isMainModule()) {
