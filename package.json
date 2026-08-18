@@ -2,14 +2,32 @@
   "name": "kiodl",
   "version": "0.0.0-development",
   "description": "Download kio.ac shares from Node: library API and CLI",
+  "keywords": [
+    "cli",
+    "download",
+    "kio",
+    "kio.ac",
+    "kiosk"
+  ],
+  "homepage": "https://github.com/myparsleycat/kiodl#readme",
+  "bugs": {
+    "url": "https://github.com/myparsleycat/kiodl/issues"
+  },
   "license": "MIT",
+  "author": "parsleycat <myparsleycat@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myparsleycat/kiodl.git"
+  },
   "bin": {
-    "kiodl": "./dist/cli.js"
+    "kiodl": "dist/cli.js"
   },
   "files": [
     "dist"
   ],
   "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

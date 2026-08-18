@@ -15,17 +15,25 @@ describe("package contract", () => {
         ) as {
             private?: boolean;
             files?: string[];
+            main?: string;
+            types?: string;
             exports?: { "."?: { import?: string; types?: string } };
             bin?: { kiodl?: string };
+            publishConfig?: { access?: string };
+            repository?: { url?: string };
             dependencies?: Record<string, string>;
             devDependencies?: Record<string, string>;
         };
 
         expect(manifest.private).toBeUndefined();
         expect(manifest.files).toEqual(["dist"]);
+        expect(manifest.main).toBe("./dist/index.js");
+        expect(manifest.types).toBe("./dist/index.d.ts");
         expect(manifest.exports?.["."]?.import).toBe("./dist/index.js");
         expect(manifest.exports?.["."]?.types).toBe("./dist/index.d.ts");
-        expect(manifest.bin?.kiodl).toBe("./dist/cli.js");
+        expect(manifest.bin?.kiodl).toBe("dist/cli.js");
+        expect(manifest.publishConfig?.access).toBe("public");
+        expect(manifest.repository?.url).toBe("git+https://github.com/myparsleycat/kiodl.git");
         expect(manifest.dependencies?.electron).toBeUndefined();
         expect(manifest.devDependencies?.electron).toBeUndefined();
 
