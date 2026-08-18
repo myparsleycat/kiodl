@@ -48,8 +48,12 @@ describe("cli args", () => {
         ).toEqual({ error: "--request-pool must be an integer >= 1." });
     });
 
-    it("requires url and dest", () => {
-        expect(parseArgs([])).toEqual({ error: "url and dest are required." });
+    it("requires url and defaults dest to the current directory", () => {
+        expect(parseArgs([])).toEqual({ error: "url is required." });
+        expect(parseArgs(["https://kio.ac/c/aaaaaaaaaaaaaaaaaaaaaa"])).toMatchObject({
+            url: "https://kio.ac/c/aaaaaaaaaaaaaaaaaaaaaa",
+            dest: ".",
+        });
     });
 
     it("rejects a flag used as another option's value", () => {

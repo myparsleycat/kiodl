@@ -19,9 +19,9 @@ type CliOptions = {
 
 function printUsage() {
     process.stderr
-        .write(`Usage: kiodl <url> <dest> [--password <password>] [--select <path>] [--api-base <url>] [--request-pool <n>]
+        .write(`Usage: kiodl <url> [dest] [--password <password>] [--select <path>] [--api-base <url>] [--request-pool <n>]
 
-Download a kio.ac share to a destination directory.
+Download a kio.ac share to a destination directory (defaults to the current directory).
 
 Options:
   -p, --password <password>  Collection password
@@ -92,13 +92,13 @@ export function parseArgs(argv: string[]): CliOptions | { help: true } | { error
         }
     }
 
-    if (positional.length < 2) {
-        return { error: "url and dest are required." };
+    if (positional.length < 1) {
+        return { error: "url is required." };
     }
 
     return {
         url: positional[0]!,
-        dest: positional[1]!,
+        dest: positional[1] ?? ".",
         password,
         select,
         apiBaseUrl,

@@ -3,11 +3,11 @@
 Unofficial Node.js CLI and library for [kio.ac](https://kio.ac) share URLs. Requires Node.js `>=20`.
 
 ```sh
-npx kiodl <url> <dest>
+npx kiodl <url> [dest]
 ```
 
 ```
-kiodl <url> <dest> [-p <password>] [-s <path>] [--api-base <url>] [--request-pool <n>]
+kiodl <url> [dest] [-p <password>] [-s <path>] [--api-base <url>] [--request-pool <n>]
 ```
 
 | Option                      | Description                                          |
@@ -18,6 +18,7 @@ kiodl <url> <dest> [-p <password>] [-s <path>] [--api-base <url>] [--request-poo
 | `--request-pool <n>`        | Parallel request pool size (default `8`)             |
 
 ```sh
+kiodl https://kio.ac/c/<share-id>
 kiodl https://kio.ac/c/<share-id> ./out
 kiodl https://kio.ac/c/<share-id> ./out -p secret
 kiodl https://kio.ac/c/<share-id> ./out -s photos -s notes.txt

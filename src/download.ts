@@ -39,7 +39,7 @@ export async function loadCollection(
 
 export async function download(options: DownloadOptions): Promise<DownloadResult> {
     const pool = new RequestPool(options.requestPoolSize ?? DEFAULT_REQUEST_POOL_SIZE);
-    const dest = path.resolve(options.dest);
+    const dest = path.resolve(options.dest ?? ".");
     await fsp.mkdir(dest, { recursive: true });
 
     const client = new KioApiClient(resolveClientOptions(options));

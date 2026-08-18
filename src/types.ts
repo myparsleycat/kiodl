@@ -74,7 +74,7 @@ export type DownloadProgress = {
 
 export type DownloadOptions = {
     url: string;
-    dest: string;
+    dest?: string;
     password?: string;
     select?: string[];
     signal?: AbortSignal;
