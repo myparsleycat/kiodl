@@ -1,4 +1,6 @@
 # kiodl
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fmyparsleycat%2Fkiodl.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fmyparsleycat%2Fkiodl?ref=badge_shield)
+
 
 Unofficial Node.js CLI and library for [kio.ac](https://kio.ac) share URLs. Requires Node.js `>=20`.
 
@@ -38,3 +40,7 @@ await download({
 ```
 
 MIT. See [LICENSE](LICENSE).
+
+
+## License
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fmyparsleycat%2Fkiodl.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2Fmyparsleycat%2Fkiodl?ref=badge_large)
